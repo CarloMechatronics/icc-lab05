@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Profesores - CRUD{% endblock %}
+{% block content %}
+<h2>Lista de Profesores</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Nombre</th><th>Apellido</th><th>DNI</th>
+      <th>Email</th><th>Teléfono</th><th>Especialidad</th><th>Título</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in profesores %}
+    <tr>
+      <td>{{ p.profesor_id }}</td>
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.apellido }}</td>
+      <td>{{ p.dni }}</td>
+      <td>{{ p.email }}</td>
+      <td>{{ p.telefono }}</td>
+      <td>{{ p.especialidad }}</td>
+      <td>{{ p.titulo_academico }}</td>
+      <td>
+        <a href="{{ url_for('editar_profesor', profesor_id=p.profesor_id) }}">Editar</a>
+        <form action="{{ url_for('eliminar_profesor', profesor_id=p.profesor_id) }}" method="post" style="display:inline">
+          <button type="submit" onclick="return confirm('¿Eliminar?')">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="9">Sin registros.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

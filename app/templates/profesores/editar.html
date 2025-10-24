@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Editar Profesor #{{ prof.profesor_id }}{% endblock %}
+{% block content %}
+<h2>Editar Profesor #{{ prof.profesor_id }}</h2>
+<form method="post">
+  <label>Nombre <input name="nombre" value="{{ prof.nombre }}" required></label>
+  <label>Apellido <input name="apellido" value="{{ prof.apellido }}" required></label>
+  <label>DNI <input name="dni" value="{{ prof.dni }}" required></label>
+  <label>Email <input type="email" name="email" value="{{ prof.email }}" required></label>
+  <label>Teléfono <input name="telefono" value="{{ prof.telefono }}"></label>
+  <label>Especialidad <input name="especialidad" value="{{ prof.especialidad }}"></label>
+  <label>Título académico <input name="titulo_academico" value="{{ prof.titulo_academico }}"></label>
+  <button type="submit">Actualizar</button>
+</form>
+{% endblock %}
